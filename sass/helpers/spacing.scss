@@ -32,19 +32,14 @@ $spacing-values: (
 ) !default;
 
 @each $property, $shortcut in $spacing-shortcuts {
+  // All directions
   @each $name, $value in $spacing-values {
-    // All directions
     .#{iv.$class-prefix}#{$shortcut}-#{$name} {
       #{$property}: $value !important;
     }
+  }
 
-    // Cardinal directions
-    @each $direction, $suffix in $spacing-directions {
-      .#{iv.$class-prefix}#{$shortcut}#{$suffix}-#{$name} {
-        #{$property}-#{$direction}: $value !important;
-      }
-    }
-
+  @each $name, $value in $spacing-values {
     // Horizontal axis
     @if $spacing-horizontal != null {
       .#{iv.$class-prefix}#{$shortcut}#{$spacing-horizontal}-#{$name} {
@@ -58,6 +53,15 @@ $spacing-values: (
       .#{iv.$class-prefix}#{$shortcut}#{$spacing-vertical}-#{$name} {
         #{$property}-top: $value !important;
         #{$property}-bottom: $value !important;
+      }
+    }
+  }
+
+  // Cardinal directions
+  @each $name, $value in $spacing-values {
+    @each $direction, $suffix in $spacing-directions {
+      .#{iv.$class-prefix}#{$shortcut}#{$suffix}-#{$name} {
+        #{$property}-#{$direction}: $value !important;
       }
     }
   }
