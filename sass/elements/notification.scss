@@ -83,22 +83,26 @@ $notification-colors: dv.$colors !default;
         )
       );
 
-      &.#{iv.$class-prefix}is-light {
-        @include cv.register-vars(
-          (
-            "notification-background-l": 90%,
-            "notification-color-l": #{cv.getVar($name, "", "-light-invert-l")},
-          )
-        );
+      @if $name != "light" {
+        &.#{iv.$class-prefix}is-light {
+          @include cv.register-vars(
+            (
+              "notification-background-l": 90%,
+              "notification-color-l": #{cv.getVar($name, "", "-light-invert-l")},
+            )
+          );
+        }
       }
 
-      &.#{iv.$class-prefix}is-dark {
-        @include cv.register-vars(
-          (
-            "notification-background-l": 20%,
-            "notification-color-l": #{cv.getVar($name, "", "-dark-invert-l")},
-          )
-        );
+      @if $name != "dark" {
+        &.#{iv.$class-prefix}is-dark {
+          @include cv.register-vars(
+            (
+              "notification-background-l": 20%,
+              "notification-color-l": #{cv.getVar($name, "", "-dark-invert-l")},
+            )
+          );
+        }
       }
     }
   }
