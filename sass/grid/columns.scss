@@ -804,7 +804,8 @@ $column-gap: 0.75rem !default;
 
   &:not(:last-child) {
     margin-bottom: calc(
-      #{cv.getVar("block-spacing")} - #{cv.getVar("column-gap")}
+      var(#{cv.buildVarName("block-spacing")}, #{iv.$block-spacing}) -
+        #{cv.getVar("column-gap")}
     );
   }
 
