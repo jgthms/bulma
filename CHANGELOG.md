@@ -5,6 +5,7 @@
 ### Bug Fixes
 
 - Fix #3814, #3932, #4044: correct the `is-offset-one-third` value from `0.3333%` to `33.3333%` in all responsive variants
+- Fix #4017: highlight the icon of a `.select` in a `.control.has-icons-left` / `.has-icons-right` when its `<select>` is focused
 
 ## 1.0.4
 
