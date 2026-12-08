@@ -295,6 +295,12 @@ $field-block-spacing: 0.75rem !default;
       }
     }
 
+    // The .select class is on the wrapper element, which is never focused
+    // itself: the native <select> inside it is
+    .#{iv.$class-prefix}select:focus-within ~ .#{iv.$class-prefix}icon {
+      color: cv.getVar("input-icon-focus-color");
+    }
+
     .#{iv.$class-prefix}icon {
       color: cv.getVar("input-icon-color");
       height: cv.getVar("input-height");
