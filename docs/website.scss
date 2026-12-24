@@ -694,7 +694,7 @@ $container-max-width: iv.$fullhd;
   }
 }
 
-.masterclass {
+.bowerbird {
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -713,8 +713,77 @@ $container-max-width: iv.$fullhd;
   }
 }
 
-.masterclass-background {
-  background-color: rgba(0, 0, 0, 0.9);
+.bowerbird-line {
+  background: linear-gradient(270deg, #DE4B4B 0.01%, #E6733D 10%, #E5B530 21.15%, #5FAE45 33.65%, #1C9E95 47.12%, #117FC8 64%, #A95CE5 75.48%, #D9549E 90%);
+  height: 2px;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  z-index: 2;
+}
+
+:root {
+  --bb-blue: #117fc8;
+  --bb-teal: #1c9e95;
+  --bb-green: #5fae45;
+  --bb-yellow: #e5b530;
+  --bb-orange: #e6733d;
+  --bb-red: #de4b4b;
+  --bb-pink: #d9549e;
+  --bb-purple: #a95ce5;
+  --bb-rainbow: conic-gradient( var(--bb-red), var(--bb-orange), var(--bb-yellow), var(--bb-green), var(--bb-teal), var(--bb-blue), var(--bb-purple), var(--bb-pink), var(--bb-red) );
+}
+
+.bowerbird-button,
+.bowerbird-button-body {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.25;
+}
+
+.bowerbird-button {
+  --fg: #fff;
+  --bg: #121212;
+  --radius: 0.5em;
+  --border: 2px;
+  --padding: 0.5em 1em;
+  background: var(--bb-rainbow);
+  border-radius: calc(var(--radius) + var(--border));
+  color: var(--fg);
+  padding: var(--border);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  text-align: center;
+  vertical-align: top;
+  transition-duration: 300ms;
+  transition-property: background-color, color, opacity, transform;
+
+  &:hover {
+    transform: translateY(-0.125em);
+  }
+
+  &:active {
+    transform: translateY(-0.0625em);
+  }
+}
+
+.bowerbird-button-body {
+  background-color: var(--bg);
+  border-radius: var(--radius);
+  padding: var(--padding);
+  flex-grow: 1;
+}
+
+.bowerbird-background {
+  background-color: #121212;
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url(/assets/images/bowerbird/bowerbird-background.jpg);
+  background-size: cover;
+  background-position: center;
   position: absolute;
   inset: 0;
   animation-name: anim-fade-in;
@@ -722,24 +791,31 @@ $container-max-width: iv.$fullhd;
   animation-fill-mode: both;
 }
 
-.masterclass-body {
-  background-color: #333;
+.bowerbird-body {
   position: relative;
-  background-color: #111;
-  background-image:
-    linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-    url(/assets/images/coding-background.jpg);
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
+  background-color: #121212;
+  background-color: #121212c7;
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   padding: 2rem;
   border-radius: 1rem;
   width: calc(100% - 2rem);
-  box-shadow: 0px 0px 64px 0px rgba(15, 219, 128, 0.2);
-  border: 2px solid rgba(15, 219, 128, 0.2);
+  // A rainbow border at 20%, and one shadow per color placed around the card
+  background:
+    linear-gradient(#121212, #121212) padding-box,
+    linear-gradient(rgba(18, 18, 18, 0.8), rgba(18, 18, 18, 0.8)) border-box,
+    var(--bb-rainbow) border-box;
+  border: 2px solid transparent;
+  box-shadow:
+    0 -32px 64px -24px color-mix(in srgb, var(--bb-red) 20%, transparent),
+    32px -24px 64px -24px color-mix(in srgb, var(--bb-orange) 20%, transparent),
+    44px 0 64px -24px color-mix(in srgb, var(--bb-yellow) 20%, transparent),
+    32px 24px 64px -24px color-mix(in srgb, var(--bb-green) 20%, transparent),
+    0 32px 64px -24px color-mix(in srgb, var(--bb-teal) 20%, transparent),
+    -32px 24px 64px -24px color-mix(in srgb, var(--bb-blue) 20%, transparent),
+    -44px 0 64px -24px color-mix(in srgb, var(--bb-purple) 20%, transparent),
+    -32px -24px 64px -24px color-mix(in srgb, var(--bb-pink) 20%, transparent);
   overflow: hidden;
   max-width: 400px;
   animation-name: anim-slide-up;
@@ -747,10 +823,10 @@ $container-max-width: iv.$fullhd;
   animation-fill-mode: both;
 }
 
-.masterclass-content {
+.bowerbird-content {
   display: flex;
   flex-direction: column;
-  gap: 1em;
+  gap: 2em;
   justify-content: center;
   align-items: center;
 }
@@ -759,9 +835,78 @@ div.shine {
   cursor: pointer;
 }
 
+// The shine button in the Bowerbird colors
+.bowerbird .shine {
+  --shine-bg: #161616;
+  --shine-bg-subtle: #262626;
+  background:
+    linear-gradient(var(--shine-bg), var(--shine-bg)) padding-box,
+    conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent calc(var(--gradient-percent) * 1.6),
+        var(--gradient-shine) calc(var(--gradient-percent) * 2),
+        transparent calc(var(--gradient-percent) * 2.4)
+      )
+      border-box,
+    conic-gradient(
+        from calc(var(--gradient-angle) - var(--gradient-angle-offset)),
+        transparent,
+        var(--bb-red) calc(var(--gradient-percent) * 0.4),
+        var(--bb-orange) calc(var(--gradient-percent) * 0.8),
+        var(--bb-yellow) calc(var(--gradient-percent) * 1.2),
+        var(--bb-green) calc(var(--gradient-percent) * 1.6),
+        var(--bb-teal) calc(var(--gradient-percent) * 2),
+        var(--bb-blue) calc(var(--gradient-percent) * 2.4),
+        var(--bb-purple) calc(var(--gradient-percent) * 2.8),
+        var(--bb-pink) calc(var(--gradient-percent) * 3.2),
+        var(--bb-red) calc(var(--gradient-percent) * 3.6),
+        transparent calc(var(--gradient-percent) * 4)
+      )
+      border-box;
+
+  &::after {
+    background: linear-gradient(
+      -50deg,
+      transparent,
+      var(--bb-red),
+      var(--bb-yellow),
+      var(--bb-green),
+      var(--bb-blue),
+      var(--bb-purple),
+      transparent
+    );
+  }
+
+  span::before {
+    background: linear-gradient(
+      90deg,
+      var(--bb-red),
+      var(--bb-orange),
+      var(--bb-yellow),
+      var(--bb-green),
+      var(--bb-teal),
+      var(--bb-blue),
+      var(--bb-purple),
+      var(--bb-pink)
+    );
+    box-shadow: none;
+    filter: blur(0.5rem);
+    mask-image: linear-gradient(to top, black, transparent 50%);
+  }
+
+  &:is(:hover, :focus-visible) {
+    --gradient-shine: transparent;
+
+    span::before {
+      opacity: 0.8;
+    }
+  }
+}
+
 @media screen and (min-width: 1024px) {
-  .masterclass-body {
-    max-width: 820px;
+  .bowerbird-body {
+    max-width: 640px;
+    padding: 4rem 2rem;
   }
 }
 
@@ -787,10 +932,11 @@ div.shine {
 
 .launch-code {
   animation-duration: 1s;
-  background-color: #111;
+  animation-name: anim-slide-down;
+  background-color: #121212;
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-    url(/assets/images/coding-background.jpg);
+    url(/assets/images/bowerbird/bowerbird-background.jpg);
   background-size: cover;
   background-position: center;
   position: relative;
@@ -814,7 +960,6 @@ div.shine {
   small {
     animation-duration: 1s;
     animation-fill-mode: both;
-    max-width: 20rem;
     color: white;
     text-shadow: 0 2px 4px #0000001a;
   }
@@ -824,6 +969,7 @@ div.shine {
     font-size: 1em;
     letter-spacing: 0.1em;
     text-transform: uppercase;
+    display: inline-flex;
   }
 
   small {
@@ -867,17 +1013,18 @@ div.shine {
   }
 }
 
-@media screen and (min-width: 1200px) {
+@media screen and (min-width: 800px) {
   .launch-code {
     flex-direction: row;
     padding: 0.5rem;
+    gap: 3rem;
+    justify-content: center;
+    align-items: center;
 
-    h3,
     small {
       width: auto;
       text-align: center;
       max-width: none;
-      flex-basis: 30rem;
     }
   }
 }
