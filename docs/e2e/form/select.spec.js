@@ -80,6 +80,18 @@ test.describe("Form/Select", () => {
     }
   });
 
+  test("preserves the size of a skeleton Select", async ({ page }) => {
+    const select = page.locator("#select");
+    const before = await select.boundingBox();
+    await select.evaluate((el) => el.classList.add("is-skeleton"));
+
+    await expect(select).toBeVisible();
+    await expect(select.locator("select")).toBeHidden();
+    const after = await styles(page, "#select", "after");
+    expect(after.visibility).toBe("hidden");
+    expect(await select.boundingBox()).toEqual(before);
+  });
+
   test("has a correct Select disabled", async ({ page }) => {
     {
       const after = await styles(page, "#select-disabled", "after");
