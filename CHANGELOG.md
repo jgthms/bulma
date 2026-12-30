@@ -1,5 +1,17 @@
 # Bulma Changelog
 
+## Unreleased
+
+### Build and Tooling
+
+- Migrate the project tooling to Bun
+- Replace the package scripts in the root and `docs/` `package.json` files with Bun commands
+- Add a Bun-based Jekyll-compatible documentation generator in `docs/_bun/` that keeps the original Liquid templates, layouts, includes, data files and posts
+- Add a Bun documentation development server with pretty URLs, directory indexes, 404 handling, automatic rebuilds and live reload
+- Run the docs asset hash script with Bun
+- Update the Playwright configuration, GitHub Actions workflow, Docker Compose setup and documentation README for the Bun workflow
+- Replace the package lockfiles with `bun.lock` and `docs/bun.lock`
+
 ## 1.1.0
 
 ### Bug Fixes
@@ -114,7 +126,7 @@ You can just swap `bulma@0.9.4/css/bulma.min.css` with `bulma@1.0.0/css/bulma.mi
 ## What changes
 
 * [**Dart Sass**](https://sass-lang.com/dart-sass/) is used to build Bulma
-  * if you use the `sass` npm package, you're already using Dart Sass
+  * if you use the `sass` package, you're already using Dart Sass
 * [**CSS Variables**](https://bulma.io/documentation/features/css-variables/) are used instead of literals: `color: var(--bulma-primary);` instead of `color: hsl(171deg, 100%, 41%);`, which means you can customize Bulma with CSS only (without using Sass)
 * Customization by setting your own value for Sass variables works differently. See [how to customize Bulma with Sass](https://bulma.io/documentation/customize/).
 

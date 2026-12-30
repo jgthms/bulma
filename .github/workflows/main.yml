@@ -6,27 +6,19 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v6
-      - name: Setup ruby
-        uses: ruby/setup-ruby@v1
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          ruby-version: "3.2"
-      - name: Install gems
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gem install jekyll bundler
-      - name: Setup node
-        uses: actions/setup-node@v7
-        with:
-          node-version: 22
+          bun-version: latest
       - name: Install dependencies
         working-directory: docs
-        run: npm ci
+        run: bun install
       - name: Install Playwright browser
         working-directory: docs
-        run: npx playwright install --with-deps chromium
+        run: bunx playwright install --with-deps chromium
       - name: Run Playwright tests
         working-directory: docs
-        run: npx playwright test
+        run: bunx playwright test
       - name: Upload Playwright report
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7

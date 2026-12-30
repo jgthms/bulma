@@ -23,7 +23,7 @@ module.exports = defineConfig({
     },
   ],
   webServer: {
-    command: `npm run bulma-sass && jekyll serve --host 127.0.0.1 --port 4000`,
+    command: `bun run bulma-sass && bun _bun/cli.ts serve --host 127.0.0.1 --port 4000`,
     url: `${baseURL}/cyp/elements/button/`,
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

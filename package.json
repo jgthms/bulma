@@ -29,11 +29,11 @@
     "url": "https://github.com/jgthms/bulma/issues"
   },
   "devDependencies": {
-    "cssnano": "^9.9.0",
+    "cssnano": "^10.3.0",
     "postcss-cli": "^12.0.0",
-    "prettier": "^3.10.1",
-    "rimraf": "^6.1.4",
-    "sass": "^1.108.2"
+    "prettier": "^3.10.3",
+    "rimraf": "^6.1.7",
+    "sass": "^2.3.0"
   },
   "scripts": {
     "build-bulma": "sass --style=expanded --source-map bulma.scss css/bulma.css",
@@ -42,14 +42,14 @@
     "version-no-helpers": "sass --style=expanded --source-map versions/bulma-no-helpers.scss css/versions/bulma-no-helpers.css",
     "version-no-helpers-prefixed": "sass --style=expanded --source-map versions/bulma-no-helpers-prefixed.scss css/versions/bulma-no-helpers-prefixed.css",
     "version-prefixed": "sass --style=expanded --source-map versions/bulma-prefixed.scss css/versions/bulma-prefixed.css",
-    "build-versions": "npm run version-no-dark-mode && npm run version-no-helpers && npm run version-no-helpers-prefixed && npm run version-prefixed",
+    "build-versions": "bun run version-no-dark-mode && bun run version-no-helpers && bun run version-no-helpers-prefixed && bun run version-prefixed",
     "minify-versions": "postcss css/versions/*.css --dir css/versions --ext min.css --no-map --use cssnano",
-    "build-all": "npm run build-bulma && npm run build-versions",
-    "minify-all": "npm run minify-bulma && npm run minify-versions",
+    "build-all": "bun run build-bulma && bun run build-versions",
+    "minify-all": "bun run minify-bulma && bun run minify-versions",
     "clean": "rimraf css",
-    "deploy": "npm run clean && npm run build-all && npm run minify-all",
+    "deploy": "bun run clean && bun run build-all && bun run minify-all",
     "test": "sass --style=expanded --source-map --watch test.scss test.css",
-    "start": "npm run build-bulma -- --watch"
+    "start": "bun run build-bulma -- --watch"
   },
   "files": [
     "css",

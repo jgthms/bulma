@@ -3,9 +3,7 @@
 Bulma is a **modern CSS framework** based on [Flexbox](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Using_CSS_flexible_boxes).
 
 ![Github](https://img.shields.io/github/v/release/jgthms/bulma?logo=Bulma)
-[![npm](https://img.shields.io/npm/v/bulma.svg)][npm-link]
-[![npm](https://img.shields.io/npm/dm/bulma.svg)][npm-link]
-[![](https://data.jsdelivr.com/v1/package/npm/bulma/badge)](https://www.jsdelivr.com/package/npm/bulma)
+[![Bun](https://img.shields.io/badge/Bun-%3E%3D1.1-black?logo=bun)](https://bun.sh/)
 [![Awesome][awesome-badge]][awesome-link]
 [![Join the chat at https://gitter.im/jgthms/bulma](https://badges.gitter.im/jgthms/bulma.svg)](https://gitter.im/jgthms/bulma)
 [![Build Status](https://travis-ci.org/jgthms/bulma.svg?branch=master)](https://travis-ci.org/jgthms/bulma)
@@ -16,10 +14,10 @@ Bulma is a **modern CSS framework** based on [Flexbox](https://developer.mozilla
 
 Bulma is constantly in development! Try it out now:
 
-### NPM
+### Bun
 
 ```sh
-npm install bulma
+bun add bulma
 ```
 
 **or**
@@ -46,7 +44,7 @@ After installation, you can import the CSS file into your project using this sni
 
 ### CDN
 
-[https://www.jsdelivr.com/package/npm/bulma](https://www.jsdelivr.com/package/npm/bulma)
+[https://cdnjs.com/libraries/bulma](https://cdnjs.com/libraries/bulma)
 
 Feel free to raise an issue or submit a pull request.
 
@@ -72,7 +70,16 @@ Internet Explorer (10+) is only partially supported.
 
 ## Documentation
 
-The documentation resides in the [docs](docs) directory, and is built with the Ruby-based [Jekyll](https://jekyllrb.com/) tool.
+The documentation resides in the [docs](docs) directory, and is built with a Bun-based Jekyll-compatible generator.
+
+To work on the project, install dependencies and run the scripts with [Bun](https://bun.sh/):
+
+```sh
+bun install
+bun run build-all
+```
+
+See [docs/README.md](docs/README.md) for building and serving the documentation.
 
 Browse the [online documentation here.](https://bulma.io/documentation/start/overview/)
 
@@ -138,6 +145,5 @@ Browse the [online documentation here.](https://bulma.io/documentation/start/ove
 
 Code copyright 2026 Jeremy Thomas. Code released under [the MIT license](https://github.com/jgthms/bulma/blob/main/LICENSE).
 
-[npm-link]: https://www.npmjs.com/package/bulma
 [awesome-link]: https://github.com/awesome-css-group/awesome-css
 [awesome-badge]: https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg
