@@ -1,13 +1,14 @@
-# run jekyll with docker container
+# run the docs server in a Bun container
 #
 # install docker && docker-compose
 # https://docs.docker.com/compose/install/
 # then run docker-compose up
 
-jekyll:
-    image: jekyll/jekyll:pages
-    command: jekyll serve --watch --incremental
+docs:
+    image: oven/bun:1
+    working_dir: /app
+    command: sh -c "bun install && bun _bun/cli.ts serve --host 0.0.0.0 --port 4000"
     ports:
         - 4000:4000
     volumes:
-        - .:/srv/jekyll
+        - .:/app

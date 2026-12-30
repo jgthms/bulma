@@ -20,22 +20,22 @@ Bulma is built using [Sass](https://sass-lang.com/). It uses **Sass variables** 
 {% include docs/elements/anchor.html name="Install the dependencies" %}
 
 {% capture content %}
-To customize Bulma with Sass, you first need to [install Sass](https://sass-lang.com/install/). The recommended approach is to use the `sass` npm package.
+To customize Bulma with Sass, you first need to [install Sass](https://sass-lang.com/install/). The recommended approach is to use the `sass` package with Bun.
 {% endcapture %}
 
 {% include markdown.html content=content %}
 
 {% capture content %}
 {% highlight bash %}
-npm install sass
-npm install bulma
+bun add sass
+bun add bulma
 {% endhighlight %}
 
 In your `package.json`, add one script to build Bulma, one to build and watch for changes:
 
 {% highlight json %}
 "build-bulma": "sass --load-path=node_modules my-bulma-project.scss my-bulma-project.css",
-"start": "npm run build-bulma -- --watch"
+"start": "bun run build-bulma -- --watch"
 {% endhighlight %}
 
 Your whole `package.json` should look like this:
@@ -48,7 +48,7 @@ Your whole `package.json` should look like this:
   },
   "scripts": {
     "build-bulma": "sass --load-path=node_modules my-bulma-project.scss my-bulma-project.css",
-    "start": "npm run build-bulma -- --watch"
+    "start": "bun run build-bulma -- --watch"
   }
 }
 {% endhighlight %}
@@ -93,7 +93,7 @@ $beige-lighter: #eff0eb;
 Test out your setup by running the following command:
 
 {% highlight bash %}
-npm run build-bulma
+bun run build-bulma
 {% endhighlight %}
 
 You should see **2 files** appearing next to the other ones:

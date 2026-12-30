@@ -18,8 +18,8 @@ Thanks for helping out! 😇
 When modifying any `.sass`, you will need to rebuild the css. You can do this by running:
 
 ```
-npm install
-npm run build
+bun install
+bun run build-all
 ```
 
 To see documentation changes check [the documentation readme](../docs/README.md).

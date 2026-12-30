@@ -8,17 +8,20 @@
     "custom-sass": "sass --style=expanded --load-path=.. --no-source-map _sass/examples/custom.scss assets/css/custom.css",
     "website-sass": "sass --style=expanded --load-path=.. --no-source-map website.scss assets/css/website.css",
     "minify-sass": "postcss assets/css/website.css --no-map --use cssnano --output assets/css/website.min.css",
-    "hash-css": "node _scripts/asset-hash.js",
-    "deploy": "npm run website-sass && npm run minify-sass && npm run hash-css",
-    "start": "npm run website-sass -- --watch",
+    "hash-css": "bun _scripts/asset-hash.js",
+    "deploy": "bun run website-sass && bun run minify-sass && bun run hash-css",
+    "start": "bun run website-sass -- --watch",
     "bulma-sass": "sass --style=expanded --no-source-map ../bulma.scss css/bulma.css",
-    "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui"
+    "docs:build": "bun _bun/cli.ts build",
+    "docs:serve": "bun _bun/cli.ts serve",
+    "docs:clean": "bun _bun/cli.ts clean",
+    "test:e2e": "bunx playwright test",
+    "test:e2e:ui": "bunx playwright test --ui"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
-    "@shopify/prettier-plugin-liquid": "^1.11.6",
-    "prettier": "^3.10.1",
-    "sass": "^1.108.2"
+    "@playwright/test": "1.66.1",
+    "@shopify/prettier-plugin-liquid": "^1.11.9",
+    "prettier": "^3.10.3",
+    "sass": "^2.3.0"
   }
 }
