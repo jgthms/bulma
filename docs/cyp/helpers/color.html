@@ -1,0 +1,20 @@
+---
+layout: cypress
+title: Helpers/Color
+---
+
+{% assign colors = "primary,link,info,success,warning,danger" | split: "," %}
+
+{% for color in colors %}
+  <div class="block">
+    <span id="text-{{ color }}" class="has-text-{{ color }}">Text</span>
+    <span id="text-{{ color }}-hoverable" class="has-text-{{ color }} is-hoverable">Hoverable text</span>
+    <button id="text-{{ color }}-button" class="has-text-{{ color }}">Text button</button>
+  </div>
+
+  <div class="block">
+    <span id="background-{{ color }}" class="has-background-{{ color }}">Background</span>
+    <span id="background-{{ color }}-hoverable" class="has-background-{{ color }} is-hoverable">Hoverable background</span>
+    <button id="background-{{ color }}-button" class="has-background-{{ color }}">Background button</button>
+  </div>
+{% endfor %}
